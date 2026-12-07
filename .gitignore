@@ -1,0 +1,31 @@
+# --- backup safety: never commit secrets ---
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+*.pfx
+*.p12
+*_rsa
+id_rsa*
+*.tfstate
+*.tfstate.*
+credentials
+credentials.*
+
+# --- deps / build artifacts ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.terraform/
+dist/
+build/
+.opencode/
+# --- editor / OS junk ---
+.DS_Store
+~$*
+*.swp
+*.tmp
