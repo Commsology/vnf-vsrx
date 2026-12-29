@@ -4,7 +4,7 @@
 
 Read these nine pages in order to compare Juniper vSRX designs on IBM Cloud VPC: a catalog VNF on virtual servers, and a vSRX VM in KVM on bare metal.
 
-These pages are cited designs. Each fact comes from an IBM or Juniper page that the page lists. No design in this section was built or tested.
+These pages are cited designs. Each fact comes from an IBM or Juniper page that the page lists. No design in this section was built or tested. The pages were written in December 2026, and their links were checked on 28 December 2026.
 
 ![Two patterns in a VPC. Pattern A is a network load balancer in routing mode in front of two Juniper vSRX VNFs on virtual servers. Pattern B is a custom route that names two bare metal servers, each running a Juniper vSRX VM in KVM.](images/README.drawio.svg)
 

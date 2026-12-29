@@ -10,7 +10,7 @@ By the end of this page you will know:
 - how a VNI moves between bare metal hosts through the VPC API;
 - which design requirements apply, and what each one costs.
 
-This page is a cited design. The IBM facts come from IBM documentation listed at the end. No Juniper chassis cluster page is cited on this page, so it makes no claim about chassis cluster parameters. It lists them as items to check. Nothing was built or tested.
+This page is a cited design. The IBM facts come from IBM documentation listed at the end. This page takes no fact from Juniper's chassis cluster pages, so it makes no claim about chassis cluster parameters. It lists them as items to check, with two Juniper pages for you to read. Nothing was built or tested.
 
 ![In one zone, a public address range with an ingress route leads to floating VNIs on bare metal host 1, which runs vSRX node 0 of the cluster. Host 2 runs vSRX node 1. VXLAN tunnels carry the control and fabric links between the hosts. A watchdog on each host moves the floating VNIs.](images/08-chassis-cluster.drawio.svg)
 
@@ -34,7 +34,7 @@ Page 6 describes a second mechanism: a floating VLAN interface follows a GARP or
 
 ## What you must read in Juniper's documentation
 
-Juniper's chassis cluster guide is in the list at the end of the page. Read it for these items before you build:
+Juniper's chassis cluster guide and its page on cluster provisioning for KVM are in the list at the end of the page. Read them for these items before you build:
 
 - the requirements of the control link and the fabric link, including whether they need Layer 2 adjacency between the nodes;
 - how reth interfaces map to the vSRX interfaces and VPC VLAN interfaces;
@@ -50,7 +50,7 @@ The design carries the control and fabric links in VXLAN tunnels between the two
 | `VSX-CC-REQD-001` | Place both bare metal hosts in the same zone. | - A VNI lives in one subnet, and so in one zone. [IBM: About virtual network interfaces](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about) | A zone failure takes down both nodes. |
 | `VSX-CC-REQD-002` | Keep the route next hops constant by using floating VNIs for the untrust and trust addresses. | - A VNI keeps its IPs when it changes target. [IBM: About virtual network interfaces](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about) | The VNIs need `auto_delete` set to false if the hosts can be deleted, and IP spoofing allowed. |
 | `VSX-CC-REQD-003` | Move the VNIs between hosts with the VPC API: detach, then attach to a new network attachment. | - IBM allows reattaching a detached VNI to a new network attachment on a bare metal server. [IBM: About virtual network interfaces](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about) | A short outage while the attachment moves. The cited pages give no duration. |
-| `VSX-CC-REQD-004` | Check Juniper's chassis cluster requirements for the control and fabric links before choosing VXLAN tunnels. | - No Juniper chassis cluster page is cited on this page. | The link design may change after reading them. |
+| `VSX-CC-REQD-004` | Check Juniper's chassis cluster requirements for the control and fabric links before choosing VXLAN tunnels. | - This page takes no fact from Juniper's chassis cluster pages. | The link design may change after reading them. |
 | `VSX-CC-REQD-005` | Confirm Juniper's support for a vSRX chassis cluster on VPC bare metal with KVM. | - IBM documents a vSRX cluster for Classic only. [IBM: About IBM Cloud Juniper vSRX](https://cloud.ibm.com/docs/vsrx?topic=vsrx-about-ibm-cloud-juniper-vsrx) | The design may be unsupported. |
 
 *Table 1: Design requirements for a same-zone chassis cluster.*
@@ -66,4 +66,5 @@ The design carries the control and fabric links in VXLAN tunnels between the two
 - About routing tables and routes: [https://cloud.ibm.com/docs/vpc?topic=vpc-about-custom-routes](https://cloud.ibm.com/docs/vpc?topic=vpc-about-custom-routes)
 - Getting started with public address ranges: [https://cloud.ibm.com/docs/vpc?topic=vpc-about-par](https://cloud.ibm.com/docs/vpc?topic=vpc-about-par)
 - About IBM Cloud Juniper vSRX (Classic): [https://cloud.ibm.com/docs/vsrx?topic=vsrx-about-ibm-cloud-juniper-vsrx](https://cloud.ibm.com/docs/vsrx?topic=vsrx-about-ibm-cloud-juniper-vsrx)
-- vSRX chassis cluster configuration, Juniper: [https://www.juniper.net/documentation/us/en/software/vsrx/vsrx-consolidated-deployment-guide/vsrx-consolidated-deployment-guides/topics/topic-map/security-vsrx-chassis-cluster.html](https://www.juniper.net/documentation/us/en/software/vsrx/vsrx-consolidated-deployment-guides/vsrx-consolidated-deployment-guides/topics/topic-map/security-vsrx-chassis-cluster.html)
+- Chassis Cluster User Guide for SRX Series, Juniper: [https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/index.html](https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/index.html)
+- vSRX cluster staging and provisioning for KVM, Juniper: [https://www.juniper.net/documentation/us/en/software/vsrx/vsrx-consolidated-deployment-guide/vsrx-kvm/topics/task/security-vsrx-cluster-stage-provisioning-kvm.html](https://www.juniper.net/documentation/us/en/software/vsrx/vsrx-consolidated-deployment-guide/vsrx-kvm/topics/task/security-vsrx-cluster-stage-provisioning-kvm.html)

@@ -12,9 +12,9 @@ By the end of this page you will know:
 
 This page is a cited design. Every fact comes from IBM or Juniper documentation listed at the end. Nothing was built or tested. The Juniper support limits on page 6 apply here too.
 
-![Two zones each hold a public address range with an ingress route, a trust VNI and a bare metal server that runs a Juniper vSRX node. The MNHA link crosses between the two servers.](images/07-cross-zone-mnha.drawio.svg)
+![Two zones each hold a public address range with an ingress route, an untrust VNI and a bare metal server that runs a Juniper vSRX node. The MNHA link crosses between the two servers.](images/07-cross-zone-mnha.drawio.svg)
 
-The diagram shows the design. Callout 1 is the public address range and ingress route in each zone. Callout 2 is the trust VNI in each zone. Callout 3 is the bare metal host in each zone, with the MNHA link that crosses zones. [Download the editable diagram](images/07-cross-zone-mnha.drawio.svg).
+The diagram shows the design. Callout 1 is the public address range and ingress route in each zone. Callout 2 is the untrust VNI in each zone. The trust VNI and the egress route are not drawn. Callout 3 is the bare metal host in each zone, with the MNHA link that crosses zones. [Download the editable diagram](images/07-cross-zone-mnha.drawio.svg).
 
 ## Terms used in this page
 
@@ -55,7 +55,7 @@ Which range clients use after a zone failure is a decision outside the cited doc
 | `VSX-MNHA-REQD-104` | Do not use route priority as the failover mechanism. | - Priority applies only to the same destination, and next hop reachability is not considered. [IBM: About routing tables and routes](https://cloud.ibm.com/docs/vpc?topic=vpc-about-custom-routes) | A watchdog or similar automation must change routes (page 9). |
 | `VSX-MNHA-REQD-105` | Add a `drop` default route to each zone's ingress routing table. | - Without a match, ingress traffic uses the zone's system table. [IBM: About routing tables and routes](https://cloud.ibm.com/docs/vpc?topic=vpc-about-custom-routes) | Unmatched ingress traffic is dropped. |
 | `VSX-MNHA-REQD-106` | Carry the ICL between the zones over each zone's link subnet, and encrypt it. | - VPC subnets are zone-bound, and the system table holds routes to subnets in other zones. [IBM: About routing tables and routes](https://cloud.ibm.com/docs/vpc?topic=vpc-about-custom-routes)<br>- Juniper requires IPsec on the ICL. [Juniper: MNHA overview](https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/concept/mnha-overview.html) | One link subnet per zone. Latency across zones is not stated by the cited pages. |
-| `VSX-MNHA-REQD-107` | Check Juniper's rule for a loopback-bound ICL before choosing a one-path or two-path link. | - On AWS, Juniper requires loopback communication over two or more physical interfaces. [Juniper: MNHA support for vSRX](https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/mnha-support-for-vsrx.html) | The IBM equivalent is not documented. |
+| `VSX-MNHA-REQD-107` | Check Juniper's rule for a loopback-bound ICL before choosing a one-path or two-path link. | - On AWS, Juniper requires loopback communication over two or more physical interfaces. [Juniper: MNHA in AWS deployments](https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/mnha-support-for-vsrx.html) | The IBM equivalent is not documented. |
 
 *Table 1: Design requirements for a cross-zone MNHA pair.*
 
@@ -70,4 +70,4 @@ Which range clients use after a zone failure is a decision outside the cited doc
 - Planning considerations for public address ranges: [https://cloud.ibm.com/docs/vpc?topic=vpc-par-planning](https://cloud.ibm.com/docs/vpc?topic=vpc-par-planning)
 - About virtual network interfaces: [https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about)
 - MNHA overview, Juniper: [https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/concept/mnha-overview.html](https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/concept/mnha-overview.html)
-- MNHA support for vSRX, Juniper: [https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/mnha-support-for-vsrx.html](https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/mnha-support-for-vsrx.html)
+- MNHA in AWS deployments, Juniper: [https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/mnha-support-for-vsrx.html](https://www.juniper.net/documentation/us/en/software/junos/high-availability/topics/topic-map/mnha-support-for-vsrx.html)

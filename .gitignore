@@ -29,3 +29,6 @@ build/
 ~$*
 *.swp
 *.tmp
+
+# --- macOS ---
+.DS_Store

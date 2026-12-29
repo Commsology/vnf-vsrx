@@ -6,11 +6,11 @@ It is not an IBM product and not a Juniper product. IBM and Juniper do not suppo
 
 ## Status
 
-These are cited designs. Each fact comes from an IBM or Juniper page that the design page lists. No design was built or tested, so treat every design as a proposal to check in your own account. The repository contains documentation only. It has no code to build or install.
+These are cited designs. Each fact comes from an IBM or Juniper page that the design page lists. No design was built or tested, so treat every design as a proposal to check in your own account. The pages were written in December 2026, and their links were checked on 28 December 2026. The repository contains documentation only. It has no code to build or install.
 
 ## Requirements
 
-You need a web browser or a Markdown viewer. To follow a design you need an IBM Cloud account with VPC, and your own Juniper vSRX image and licence. Juniper images, licence keys and Junos configurations are not in this repository. Where a page shows a configuration, it uses placeholders for passwords and keys.
+You need a web browser or a Markdown viewer. To follow a design you need an IBM Cloud account with VPC, and your own Juniper vSRX image and licence. Juniper images, licence keys and Junos configurations are not in this repository.
 
 ## Read the pages
 

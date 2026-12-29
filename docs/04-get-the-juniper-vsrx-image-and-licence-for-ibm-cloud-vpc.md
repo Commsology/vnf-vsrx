@@ -24,7 +24,7 @@ The diagram shows where each item comes from. Callout 1 is the image download fr
 
 ## Where the image comes from
 
-For the virtual server pattern, the catalog tile supplies the image. IBM lists the Juniper vSRX among the VNF catalog offerings [IBM: Deploying a VNF](https://cloud.ibm.com/docs/vpc?topic=vpc-deploy-vnf). Read the tile's page in the IBM Cloud catalog to see which Junos release each region uses. The page does not give that list.
+For the virtual server pattern, the catalog tile supplies the image. IBM lists the Juniper vSRX among the VNF catalog offerings [IBM: Deploying a VNF](https://cloud.ibm.com/docs/vpc?topic=vpc-deploy-vnf). Read the tile's page in the IBM Cloud catalog to see which Junos release each region uses. This page does not give that list.
 
 For the bare metal pattern, you download the vSRX QCOW2 image from Juniper's software download site [Juniper: Installing vSRX on KVM](https://www.juniper.net/documentation/us/en/software/vsrx/vsrx-consolidated-deployment-guide/vsrx-kvm/topics/task/security-vsrx-with-kvm-installing.html). Check which Juniper account or entitlement the download needs on the download page.
 
