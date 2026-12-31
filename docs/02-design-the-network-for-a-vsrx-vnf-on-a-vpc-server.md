@@ -1,6 +1,5 @@
 # Design the network for a Juniper vSRX VNF on a VPC server
 
-<!-- evidence: cited -->
 
 Plan the interfaces, IP spoofing setting, custom routes and Junos zones that a Juniper vSRX needs to act as a next-hop firewall on an IBM Cloud VPC server.
 

@@ -1,6 +1,5 @@
 # Plan VPC bare metal networking for a Juniper vSRX VM
 
-<!-- evidence: cited -->
 
 Plan the VLAN interfaces, virtual network interfaces, public address range and route rules that a Juniper vSRX VM in KVM on a VPC bare metal server depends on.
 

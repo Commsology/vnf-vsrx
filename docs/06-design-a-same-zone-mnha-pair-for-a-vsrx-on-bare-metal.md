@@ -1,6 +1,5 @@
 # Design a same-zone MNHA pair for a vSRX on bare metal
 
-<!-- evidence: cited -->
 
 Plan two Juniper vSRX VMs on two VPC bare metal servers in one zone, joined by Juniper MNHA in route mode, with a public address range for internet traffic.
 

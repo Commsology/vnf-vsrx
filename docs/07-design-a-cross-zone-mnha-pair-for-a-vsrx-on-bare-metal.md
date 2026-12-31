@@ -1,6 +1,5 @@
 # Design a cross-zone MNHA pair for a vSRX on bare metal
 
-<!-- evidence: cited -->
 
 Plan two Juniper vSRX VMs on VPC bare metal servers in two zones, with a public address range and ingress route in each zone, and see what VPC does on failure.
 

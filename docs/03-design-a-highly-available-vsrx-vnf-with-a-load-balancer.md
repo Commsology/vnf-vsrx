@@ -1,6 +1,5 @@
 # Design a highly available vSRX VNF with a load balancer
 
-<!-- evidence: cited -->
 
 Plan two Juniper vSRX VNFs behind a private network load balancer in routing mode, so that VPC sends traffic only to a vSRX that passes its health check.
 

@@ -1,6 +1,5 @@
 # Design a watchdog that updates VPC routes for vSRX failover
 
-<!-- evidence: cited -->
 
 Plan a process on each bare metal host that checks the vSRX VM, gets an IAM token from the metadata service, and changes a VPC route when a node fails.
 

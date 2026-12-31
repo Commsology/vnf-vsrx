@@ -1,6 +1,5 @@
 # Get the Juniper vSRX image and licence for IBM Cloud VPC
 
-<!-- evidence: cited -->
 
 Find where the image for each vSRX pattern comes from, which sizes Juniper's KVM page uses, and which Juniper pages hold the licence and download terms.
 

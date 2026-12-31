@@ -1,6 +1,5 @@
 # Compare Juniper vSRX designs for IBM Cloud VPC
 
-<!-- evidence: cited -->
 
 Read these nine pages in order to compare Juniper vSRX designs on IBM Cloud VPC: a catalog VNF on virtual servers, and a vSRX VM in KVM on bare metal.
 

@@ -1,6 +1,5 @@
 # Choose a Juniper vSRX deployment on IBM Cloud VPC
 
-<!-- evidence: cited -->
 
 Compare the Classic and VPC Juniper vSRX offerings on IBM Cloud, and the two VPC patterns: a catalog VNF on virtual servers or a vSRX VM in KVM on bare metal.
 
